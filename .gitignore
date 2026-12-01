@@ -1,0 +1,8 @@
+# 本機測試用設定
+.claude/
+
+# macOS
+.DS_Store
+
+# 原始字型檔（網頁用的是 fonts/cubic11.woff2，原始檔可以從官方 repo 下載）
+fonts/cubic11.ttf

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>ライフカウンター</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ライフカウンター">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1E2235">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="icon" type="image/png" href="./icons/favicon-32.png">
+  <link rel="preload" href="./fonts/cubic11.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/pressstart.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="layout-tb">
+  <main id="app">
+    <div class="slot" data-slot="1"></div>
+
+    <div class="mid" id="mid">
+      <div class="mid-row">
+        <button class="ibtn" data-act="undo" aria-label="上一步"><span class="icon" data-icon="undo"></span><span class="txt">上一步</span></button>
+        <span class="round-label" id="mid-round"></span>
+        <button class="ibtn" data-act="next" aria-label="下一輪"><span class="icon" data-icon="next"></span><span class="txt">下一輪</span></button>
+        <span class="mid-spacer"></span>
+        <button class="ibtn" data-act="menu" aria-label="選單"><span class="icon" data-icon="menu"></span></button>
+        <button class="ibtn" data-act="dice" aria-label="擲骰子"><span class="icon" data-icon="die"></span></button>
+      </div>
+      <div class="mid-hint" id="mid-hint"></div>
+    </div>
+
+    <div class="slot" data-slot="0"></div>
+  </main>
+
+  <!-- 起始畫面：在左右擺法時朝向玩家 1 -->
+  <div class="screen" id="title">
+    <div class="oriented">
+      <div class="title-box">
+        <div class="title-die" id="title-die"></div>
+        <h1 class="title-name">ライフカウンター</h1>
+        <div class="title-btns">
+          <button class="btn primary big" data-t="continue">繼續遊戲<span class="btn-sub" id="title-round"></span></button>
+          <button class="btn big" data-t="new">新遊戲</button>
+          <button class="btn big" data-t="settings">設定</button>
+        </div>
+        <div class="title-start" id="title-start"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 共用視窗（選單、確認、誰先手、骰子、設定）：在左右擺法時朝向玩家 1 -->
+  <div class="overlay hidden" id="shared">
+    <div class="oriented"><div class="dialog" id="shared-dialog"></div></div>
+  </div>
+
+  <template id="panel-tpl">
+    <section class="panel">
+      <div class="pinfo"><span class="p-round"></span><span class="p-hint"></span></div>
+      <div class="phead">
+        <input class="name" maxlength="10" enterkeyhint="done" autocomplete="off" spellcheck="false" aria-label="玩家名字">
+        <button class="btn" data-act="exchange">兌換</button>
+        <button class="btn" data-act="pay">付錢</button>
+      </div>
+      <div class="stats">
+        <div class="stat" data-stat="hp">
+          <span class="lab">HP</span>
+          <div class="btns minus"><button class="nbtn" data-d="-5">-5</button><button class="nbtn" data-d="-1">-1</button></div>
+          <span class="val"></span>
+          <div class="btns plus"><button class="nbtn" data-d="1">+1</button><button class="nbtn" data-d="5">+5</button></div>
+        </div>
+        <div class="stat" data-stat="mp">
+          <span class="lab">MP</span>
+          <div class="btns minus"><button class="nbtn" data-d="-5">-5</button><button class="nbtn" data-d="-1">-1</button></div>
+          <span class="val"></span>
+          <div class="btns plus"><button class="nbtn" data-d="1">+1</button><button class="nbtn" data-d="5">+5</button></div>
+        </div>
+        <div class="stat" data-stat="money">
+          <span class="lab">$</span>
+          <div class="btns minus"><button class="nbtn" data-d="-5">-5</button><button class="nbtn" data-d="-1">-1</button></div>
+          <span class="val"></span>
+          <div class="btns plus"><button class="nbtn" data-d="1">+1</button><button class="nbtn" data-d="5">+5</button></div>
+        </div>
+      </div>
+      <div class="result hidden"><span class="result-text"></span></div>
+      <div class="flip hidden"><div class="flip-box"><div class="flip-title">翻地點！</div><div class="flip-who"></div><div class="flip-tap">點一下關掉</div></div></div>
+      <div class="pmodal hidden"><div class="dialog"></div></div>
+    </section>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
